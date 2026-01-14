@@ -2,8 +2,8 @@ package main
 
 import (
 	"bufio"
-	"bytes"
 	"fmt"
+	"io"
 	"log"
 	"os"
 )
@@ -19,7 +19,7 @@ func main() {
 
 	defer file.Close()
 
-	wordCount := countWordsInFile(file)
+	wordCount := countWords(file)
 
 	fmt.Printf("%d\n", wordCount)
 
@@ -29,7 +29,7 @@ func main() {
 
 }
 
-func countWordsInFile(file *os.File) int {
+func countWords(file io.Reader) int {
 
 	wordCount := 0
 
@@ -42,11 +42,5 @@ func countWordsInFile(file *os.File) int {
 	}
 
 	return wordCount
-
-}
-
-func countWords(words []byte) int {
-
-	return len(bytes.Fields(words))
 
 }

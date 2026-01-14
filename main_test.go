@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"strings"
 	"testing"
 )
 
@@ -35,7 +36,7 @@ func TestWordCount(t *testing.T) {
 
 		t.Run(v.name, func(t *testing.T) {
 
-			res := CountWords([]byte(v.content))
+			res := countWords(strings.NewReader(v.content))
 
 			if res != v.want {
 
